@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem">
+    <h2 class="page-title">My Tasks</h2>
+    <a href="/task/new" class="btn btn-primary">+ New Task</a>
+</div>
+
+{% if tasks %}
+    {% for task in tasks %}
+    <div class="card" style="opacity: {{ '0.5' if task.done else '1' }}">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem">
+            <div style="flex:1">
+                <h3 style="font-size:1rem; font-weight:500; color:#fff; text-decoration: {{ 'line-through' if task.done else 'none' }}">
+                    {{ task.title }}
+                </h3>
+                {% if task.description %}
+                <p style="color:#666; font-size:0.88rem; margin-top:0.3rem">{{ task.description }}</p>
+                {% endif %}
+                <div style="display:flex; gap:1rem; margin-top:0.5rem; align-items:center">
+                    {% if task.due_date %}
+                    <span style="font-size:0.8rem; color:#888">📅 {{ task.due_date }}</span>
+                    {% endif %}
+                    <span style="font-size:0.8rem; color: {{ '#4caf50' if task.done else '#f0a500' }}">
+                        {{ '✔ Completed' if task.done else '● Pending' }}
+                    </span>
+                </div>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-shrink:0">
+                <a href="/task/{{ task.id }}/edit" class="btn btn-secondary">Edit</a>
+                <form method="POST" action="/task/{{ task.id }}/delete" style="display:inline">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this task?')">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card" style="text-align:center; padding:3rem; color:#444">
+        <p style="font-size:2rem">✦</p>
+        <p style="margin-top:0.5rem; font-size:0.95rem">No tasks yet</p>
+        <p style="font-size:0.85rem; margin-top:0.3rem">Click <strong style="color:#aaa">+ New Task</strong> to get started</p>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width:400px; margin: 3rem auto;">
+    <h2 style="font-size:1.3rem; font-weight:600; color:#fff; margin-bottom:1.5rem">Create Account</h2>
+    <form method="POST">
+        <label>Username</label>
+        <input type="text" name="username" required placeholder="Choose a username">
+        <label>Password</label>
+        <input type="password" name="password" required placeholder="Choose a password">
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1.5rem">Register</button>
+    </form>
+    <p style="margin-top:1rem; font-size:0.85rem; color:#666">
+        Already have an account? <a href="/login" style="color:#aaa">Login here</a>
+    </p>
+</div>
+{% endblock %}
